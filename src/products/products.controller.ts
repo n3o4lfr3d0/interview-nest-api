@@ -9,6 +9,7 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import type { Product } from './interfaces/product.interface';
@@ -22,6 +23,11 @@ export class ProductsController {
   @Get()
   findAll(): Product[] {
     return this.productsService.findAll();
+  }
+
+  @Get('search')
+  search(@Query('q') query = ''): Product[] {
+    return this.productsService.search(query);
   }
 
   @Get(':id')

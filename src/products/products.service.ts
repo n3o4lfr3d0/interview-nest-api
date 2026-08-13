@@ -68,4 +68,16 @@ export class ProductsService {
 
     this.products.splice(index, 1);
   }
+
+  search(query = ''): Product[] {
+    const normalizedQuery = query.trim().toLowerCase();
+
+    if (!normalizedQuery) {
+      return this.products;
+    }
+
+    return this.products.filter((product) =>
+      product.name.toLowerCase().includes(normalizedQuery),
+    );
+  }
 }
